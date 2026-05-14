@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+    <link rel="stylesheet" href="style.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Italic Typography Calculator</title>
+    <!-- Modern Tech Fonts & Serif Variants -->
+    <link rel="preconnect" href="googleapis.com">
+    <link rel="preconnect" href="gstatic.com" crossorigin>
+    <link href="googleapis.com" rel="stylesheet">
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calc-container">
+    <!-- UI Modes Toggle -->
+    <div class="menu-bar">
+        <button id="btn-std" class="active" onclick="switchMode('standard')">Standard</button>
+        <button id="btn-sci" onclick="switchMode('scientific')">Scientific</button>
+        <button id="btn-conv" onclick="switchMode('converter')">Converter</button>
+    </div>
+
+    <!-- Interface Display Screen -->
+    <div class="screen-area" id="screen-box">
+        <div id="expression"></div>
+        <input type="text" id="display" readonly value="0">
+    </div>
+
+    <!-- STANDARD MODE -->
+    <div id="panel-standard" class="panel active grid-4">
+        <button class="calc-btn fn italic-txt" onclick="clearCalc()">C</button>
+        <button class="calc-btn fn italic-txt" onclick="changeSign()">±</button>
+        <button class="calc-btn fn italic-txt" onclick="setOp('%')">%</button>
+        <button class="calc-btn op" onclick="setOp('/')">÷</button>
+        
+        <button class="calc-btn num" onclick="pressNum('7')">7</button>
+        <button class="calc-btn num" onclick="pressNum('8')">8</button>
+        <button class="calc-btn num" onclick="pressNum('9')">9</button>
+        <button class="calc-btn op" onclick="setOp('*')">×</button>
+        
+        <button class="calc-btn num" onclick="pressNum('4')">4</button>
+        <button class="calc-btn num" onclick="pressNum('5')">5</button>
+        <button class="calc-btn num" onclick="pressNum('6')">6</button>
+        <button class="calc-btn op" onclick="setOp('-')">−</button>
+        
+        <button class="calc-btn num" onclick="pressNum('1')">1</button>
+        <button class="calc-btn num" onclick="pressNum('2')">2</button>
+        <button class="calc-btn num" onclick="pressNum('3')">3</button>
+        <button class="calc-btn op" onclick="setOp('+')">+</button>
+        
+        <button class="calc-btn num zero" onclick="pressNum('0')">0</button>
+        <button class="calc-btn num italic-txt" onclick="pressDec('.')">.</button>
+        <button class="calc-btn op" onclick="runCalc()">=</button>
+    </div>
+
+    <!-- SCIENTIFIC MODE -->
+    <div id="panel-scientific" class="panel grid-4">
+        <button class="calc-btn sci italic-txt" onclick="sciOp('sqrt')">√</button>
+        <button class="calc-btn sci italic-txt small" onclick="sciOp('sqr')">x<sup>2</sup></button>
+        <button class="calc-btn sci italic-txt small" onclick="sciOp('pow')">x<sup>y</sup></button>
+        <button class="calc-btn sci italic-txt" onclick="sciOp('pi')">π</button>
+        
+        <button class="calc-btn num" onclick="pressNum('7')">7</button>
+        <button class="calc-btn num" onclick="pressNum('8')">8</button>
+        <button class="calc-btn num" onclick="pressNum('9')">9</button>
+        <button class="calc-btn op" onclick="setOp('/')">÷</button>
+        
+        <button class="calc-btn num" onclick="pressNum('4')">4</button>
+        <button class="calc-btn num" onclick="pressNum('5')">5</button>
+        <button class="calc-btn num" onclick="pressNum('6')">6</button>
+        <button class="calc-btn op" onclick="setOp('*')">×</button>
+        
+        <button class="calc-btn num" onclick="pressNum('1')">1</button>
+        <button class="calc-btn num" onclick="pressNum('2')">2</button>
+        <button class="calc-btn num" onclick="pressNum('3')">3</button>
+        <button class="calc-btn op" onclick="setOp('-')">−</button>
+        
+        <button class="calc-btn fn italic-txt" onclick="clearCalc()">C</button>
+        <button class="calc-btn num" onclick="pressNum('0')">0</button>
+        <button class="calc-btn op" onclick="setOp('+')">+</button>
+        <button class="calc-btn op" onclick="runCalc()">=</button>
+    </div>
+
+    <!-- CONVERTER MODE -->
+    <div id="panel-converter" class="panel converter-panel">
+        <label>Measurement Category</label>
+        <select id="conv-type" onchange="updateUnits()">
+            <option value="length">Length (Meters to Kilometers)</option>
+            <option value="weight">Weight (Kilograms to Pounds)</option>
+        </select>
+        <label>Source Value</label>
+        <input type="number" id="conv-input" value="0" oninput="runConversion()">
+        <label>Calculated Conversion</label>
+        <input type="text" id="conv-result" readonly value="0">
+    </div>
+</div>
+
+<!-- Link to external JS file -->
+<script src="script.js"></script>
+</body>
+</html>
